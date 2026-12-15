@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a7576368f42c807c096c328db1ccb156af2f6fad6fdb90f4e66ac5a8f8b43b7f",
-      "source": {
-        "revision": "76ba21892cdec010fc489a78b91c707a4f7d44fb",
-        "path": "README.md",
-        "sha256": "7d296949ba9888fb29e524ed80c750e3ddd67c368ba31fa2831b2711947555c5",
-        "authors": [
-          "Nino Bašić",
-          "Primož Potočnik"
-        ],
-        "locator": "Section 6, Concluding remarks, printed page 15, paragraph 2, second question.",
-        "prior_credit": "Nino Bašić and Primož Potočnik prove the least prime divisor bound, determine the prime-degree value for shape L graphs, and establish the atom structure used here. Their atom arguments draw on Watkins and Mader. The bounded search and attainment construction come from the independently reviewed candidate for this draft. The archived composite-degree obstruction and the results for degrees four and six provide partial results."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $d\\ge3$, determine the smallest possible vertex connectivity of a $d$-regular graph of shape $(L)$.\n\nFor each such $d$, enumerate all labelled graphs of this class on at most $d(d+1)$ vertices, and put their vertex connectivity values in $S_d$, retaining values in $\\{0,\\ldots,d\\}$. Prove that every graph in the class, of any order, has its vertex connectivity in $S_d$. Prove that there is an $m\\in S_d$ such that every graph $G$ in the class satisfies $\\kappa(G)\\ge m$. Thus $m=\\min S_d$ is the requested minimum and a graph in the finite search attains it.",
@@ -36,7 +23,44 @@
           "title": "形状 L 图的最小点连通度",
           "value": "原问要求确定每个度数下的最小点连通度。有限搜索可以返回精确最小值，以及一张达到该值的图。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Degrees zero through two yield no eligible graphs. The shape requires both vertex parts and both edge classes to be nonempty. Complete graphs are vertex-transitive and the standard complete-graph cut convention also agrees with the Lean helper. All actual values lie between one and d. The construction for lower values handles q<d and the baseline witness handles q=d.",
+        "correspondence": {
+          "conclusion": "Every global connectivity value occurs in the search through order d(d+1), and one member m of that search bounds each eligible graph's connectivity from below. Its membership yields a graph attaining m.",
+          "correspondence": "The original sentence asks for the value at each degree. The frozen README and Lean target express the independently derived bounded criterion for the answer. Finite enumeration computes the nonempty set, the two coverage directions identify it with the global set of realizable values, and a witness for its least member attains the requested minimum.",
+          "definitions": "Section 1 gives the point-cut definition and complete-graph convention. Section 2 Lemma 7 and Figure 1 use the full automorphism group. Shape L means two vertex orbits and two nonempty unordered-edge orbits, one internal to U and one joining U to its independent complement W, allowing both subtypes. https://arxiv.org/html/2612.18646v1#S1 https://arxiv.org/html/2612.18646v1#S2 https://arxiv.org/html/2612.18646v1#S2.F1",
+          "hypotheses": "For each integer d≥3 the domain is all finite simple connected d-regular shape L graphs of arbitrary order. Universal quantification over labelled graphs on Fin n represents all finite graphs, and the bounded witness uses the same class.",
+          "reviewer": "site-review-GpH2rymdIpChVo0v9hkSECyMug54Sd9qPuTtMRLvJ4c",
+          "scope": "Both languages' saved titles, primary and background citations, graph hypotheses and quantified claims identify the same question and target. The first reference carries the paper authors as origin and the second gives background sections. The Chinese source citation is localized. The Chinese background reference uses the shared bibliographic citation and the localized locator. The preceding composite-degree question is the archived 2C20. The prime-degree problem in §6 paragraph 1 and the vertex-transitive discussion later in paragraph 2 concern other graph classes. https://arxiv.org/html/2612.18646v1#S6.p2.1 https://lean4human.org/en/problems/L4H-20261215-054543-2C20-CompositeDegreeShapeLAttainsLeastPrimeDivisorBound",
+          "source_statement": "Bašić and Potočnik, Connectivity of graphs with two edge orbits, arXiv:2612.18646v1 (2026), printed page 15, §6 Concluding remarks, paragraph 2, second question, fixed text lines 770–771. “It may thus be worth determining the smallest possible vertex-connectivity of a d-valent graph of shape (L).” https://arxiv.org/html/2612.18646v1#S6.p2.1"
+        },
+        "dependencies": "ArXiv:2612.18646v1, §1 and §2 Lemma 7 and Figure 1 anchor the definitions. Section 4.1 Lemmas 12 and 14 and Corollary 15 provide classical atom facts, and §4.2 Claims 1–3 provide the structure under q<d. The strict boundary condition, common-boundary construction, unique cut proof, order bound and baseline graph are candidate derivations checked in FrozenTarget.md, lines 28–64, and independent-math-review.json, conclusion.proof_audit. https://arxiv.org/html/2612.18646v1#S4.SS1 https://arxiv.org/html/2612.18646v1#S4.SS2",
+        "domains": "All admissible degrees and arbitrary finite orders are covered, taking the union of L₁ and L₂. Every bounded witness uses the same full-group graph predicate and an order from zero through d(d+1) inclusive. The search retains natural values from zero through d inclusive.",
+        "evidence": {
+          "audit_sha256": "080c0e72e2311b22240dbb0a047b1fd43ccaeb69dae9f0b04c40f5812964b918",
+          "owner_pull_request": 1,
+          "proposal_sha256": "243f9578d668fb726ba8d11d03cadec1af2faee5a6b6efd07ba6f093cb8a11b2"
+        },
+        "nonvacuity": "For each d≥3, use d disjoint d-cliques and independent vertices b_j, joining each b_j to the j-th vertex in every clique. The graph has d(d+1) vertices, full-group shape L₁ and vertex connectivity d. Thus S_d is nonempty and any least member has a bona fide graph witness.",
+        "preparer": "site-publication-76ba21892cdec010fc489a78b91c707a4f7d44fb",
+        "reviewer": "site-review-GpH2rymdIpChVo0v9hkSECyMug54Sd9qPuTtMRLvJ4c",
+        "source_sha256": "7d296949ba9888fb29e524ed80c750e3ddd67c368ba31fa2831b2711947555c5",
+        "target_digest": "a7576368f42c807c096c328db1ccb156af2f6fad6fdb90f4e66ac5a8f8b43b7f"
+      },
+      "source": {
+        "authors": [
+          "Nino Bašić",
+          "Primož Potočnik"
+        ],
+        "locator": "Section 6, Concluding remarks, printed page 15, paragraph 2, second question.",
+        "path": "README.md",
+        "prior_credit": "Nino Bašić and Primož Potočnik prove the least prime divisor bound, determine the prime-degree value for shape L graphs, and establish the atom structure used here. Their atom arguments draw on Watkins and Mader. The bounded search and attainment construction come from the independently reviewed candidate for this draft. The archived composite-degree obstruction and the results for degrees four and six provide partial results.",
+        "revision": "76ba21892cdec010fc489a78b91c707a4f7d44fb",
+        "sha256": "7d296949ba9888fb29e524ed80c750e3ddd67c368ba31fa2831b2711947555c5"
+      },
+      "state": "ready",
+      "target_digest": "a7576368f42c807c096c328db1ccb156af2f6fad6fdb90f4e66ac5a8f8b43b7f"
     }
   }
 }
