@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-081256-8F68-MinimumVertexConnectivityOfShapeLGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a7576368f42c807c096c328db1ccb156af2f6fad6fdb90f4e66ac5a8f8b43b7f",
+      "source": {
+        "revision": "76ba21892cdec010fc489a78b91c707a4f7d44fb",
+        "path": "README.md",
+        "sha256": "7d296949ba9888fb29e524ed80c750e3ddd67c368ba31fa2831b2711947555c5",
+        "authors": [
+          "Nino Bašić",
+          "Primož Potočnik"
+        ],
+        "locator": "Section 6, Concluding remarks, printed page 15, paragraph 2, second question.",
+        "prior_credit": "Nino Bašić and Primož Potočnik prove the least prime divisor bound, determine the prime-degree value for shape L graphs, and establish the atom structure used here. Their atom arguments draw on Watkins and Mader. The bounded search and attainment construction come from the independently reviewed candidate for this draft. The archived composite-degree obstruction and the results for degrees four and six provide partial results."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge3$, determine the smallest possible vertex connectivity of a $d$-regular graph of shape $(L)$.\n\nFor each such $d$, enumerate all labelled graphs of this class on at most $d(d+1)$ vertices, and put their vertex connectivity values in $S_d$, retaining values in $\\{0,\\ldots,d\\}$. Prove that every graph in the class, of any order, has its vertex connectivity in $S_d$. Prove that there is an $m\\in S_d$ such that every graph $G$ in the class satisfies $\\kappa(G)\\ge m$. Thus $m=\\min S_d$ is the requested minimum and a graph in the finite search attains it.",
+          "title": "Minimum Vertex Connectivity of Shape L Graphs",
+          "value": "The question asks how low vertex connectivity can be at each degree. A finite search would return the exact minimum and a graph attaining it."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge3$，求形状 $(L)$ 的 $d$ 正则图所能具有的最小点连通度。\n\n对每个这样的 $d$，枚举该类中至多有 $d(d+1)$ 个顶点的全部标号图，将其中落在 $\\{0,\\ldots,d\\}$ 内的点连通度值收集为 $S_d$。证明该类中任意阶数图的点连通度都属于 $S_d$。证明存在 $m\\in S_d$，使该类中每张图 $G$ 都满足 $\\kappa(G)\\ge m$。于是 $m=\\min S_d$ 是所求最小值，且有限搜索中的某张图达到它。",
+          "title": "形状 L 图的最小点连通度",
+          "value": "原问要求确定每个度数下的最小点连通度。有限搜索可以返回精确最小值，以及一张达到该值的图。"
+        }
+      }
+    }
+  }
 }
