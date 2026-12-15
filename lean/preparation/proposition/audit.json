@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero gives at most a singleton among connected graphs, and the paper assumes at least one edge. Connected degree-one graphs are single edges and connected degree-two graphs are cycles. These connected possibilities are vertex-transitive, so no degree below three has shape L.",
+      "clause": "degree-domain",
+      "conclusion": "The target gives one attained minimum for each degree in the source question and obtains an exact finite criterion for finding its value.",
+      "definitions": "A graph in the class is a finite simple connected d-regular graph with the full-automorphism shape L predicate. Labelling its vertices by Fin n preserves adjacency, degrees, connectedness, orbit structure and all cut sizes.",
+      "dependencies": "The graph conventions are in arXiv:2612.18646v1 §1 and the full group is used in §2 Lemma 7 and Figure 1. The every-degree construction is checked at FrozenTarget.md line 62.",
+      "hypotheses": "Degree is the only parameter restriction outside the graph-class predicate. The target imposes connectedness, exact regularity and shape L on each arbitrary graph, and applies the same conditions to each search witness.",
+      "nonvacuity": "At every d ≥ 3, d cliques each on d vertices, connected by matching labels to a common independent part of d vertices, produce a connected d-regular graph of shape L with d(d+1) vertices and vertex connectivity d.",
+      "quantifiers": "All natural degrees d with 3 ≤ d are covered, which is exactly the requested integers at least three. For each such d the target chooses one m before universally quantifying the graph order, graph, part U and adjacency decider.",
+      "scope_and_credit": "Bašić and Potočnik pose the minimum question in arXiv:2612.18646v1, printed page 15, §6 paragraph 2, second question, fixed text lines 770–771. The bounded criterion and uniform existence argument are the candidate team's derivations. https://arxiv.org/html/2612.18646v1#S6.p2.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton orders allowed in the enumeration cannot pass shape L because both internal and cross edges must exist. At admissible degrees every valid simple graph also has at least d+1 vertices by its degree.",
+      "clause": "regular-connected-simple-graphs",
+      "conclusion": "Exactly the finite simple connected d-regular graphs with shape L pass this helper for their corresponding part U, independently of which correct adjacency decider is used.",
+      "definitions": "SimpleGraph supplies symmetric loopless adjacency. Fintype supplies finiteness, Connected supplies graph connectedness, and the local adjacency decider lets degree count the neighbours of a vertex. Shape L is required by the final conjunct.",
+      "dependencies": "Uses Mathlib SimpleGraph, its connectivity and degree notions, and BasicPotocnikShapeL. Any graph of the paper's finite class can be transported to Fin n via a vertex labelling.",
+      "hypotheses": "A finite vertex type with decidable equality and adjacency supports the graph-class predicate. The top-level degree premise is 3 ≤ d and the same class predicate is used for arbitrary and bounded graphs.",
+      "nonvacuity": "The clique construction has d−1 neighbours in its own clique and one cross neighbour at each clique vertex, and d neighbours at each vertex in the independent part. Each clique is connected to every vertex in that part.",
+      "quantifiers": "The helper is parameterized by the finite type, graph, degree, part and adjacency decider. Its degree equality is universal over all vertices, including those outside U.",
+      "scope_and_credit": "Finite simple graphs and the point-cut convention are from Bašić and Potočnik, arXiv:2612.18646v1 §1. Connected d-valency is the ambient class of §6 paragraph 2 and the setup of §4.2. https://arxiv.org/html/2612.18646v1#S1 https://arxiv.org/html/2612.18646v1#S6.p2.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "U cannot be empty, and W cannot be empty. The internal edge requires at least two distinct vertices of U, and the cross edge requires a vertex of W.",
+      "clause": "full-automorphism-vertex-orbits",
+      "conclusion": "There are exactly two vertex orbits, U and W, with W independent. An automorphism cannot merge the two because it preserves U membership in both directions.",
+      "definitions": "G ≃g G ranges over all graph automorphisms. W is the complement of U. Preservation plus transitivity makes each side one full-group orbit, and the universal outside adjacency prohibition makes W independent.",
+      "dependencies": "The three universal clauses and the two edge existence clauses are in Target.lean lines 7–11. The same five conditions are the first fields of the pinned Trureturing predicate.",
+      "hypotheses": "The two edge witnesses supply vertices on both sides. The graph is simple and the full group acts by adjacency-preserving vertex permutations.",
+      "nonvacuity": "In the uniform clique construction, U is precisely the set of vertices on triangles, and W consists of the independent vertices, one per label and each adjacent to its corresponding vertex in every clique. Permuting the cliques and simultaneously permuting their labels witnesses transitivity on the two sides.",
+      "quantifiers": "Every graph automorphism preserves U membership at every vertex. For any two vertices on the same side, there exists a graph automorphism sending the first to the second. Nonempty internal and cross-edge witnesses are existential.",
+      "scope_and_credit": "Bašić and Potočnik define the full-group vertex orbits in arXiv:2612.18646v1 §2 Lemma 7, shape L. Pinned Trureturing ShapeL begins at line 39 and agrees with these clauses. https://arxiv.org/html/2612.18646v1#S2 https://github.com/the-omega-institute/trureturing/blob/9f3df207efc51ac37b4149a730a230a0d67cb5d9/D5/S3/Combinatorics/Graph/VertexConnectivity/ShapeL.lean#L39-L49",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An internal edge that can be reversed by an automorphism gives the semi-edge of L₁, and one without a reversing automorphism gives the loop of L₂. Testing an internal edge against itself permits the identity in either subtype, so the quantifier imposes no reversal condition.",
+      "clause": "unordered-edge-orbits-and-subtypes",
+      "conclusion": "The internal edges and the crossing edges form precisely two nonempty unordered-edge orbits. The predicate covers the union of the two shape L subtypes.",
+      "definitions": "There are no outside-outside edges. For internal edges the disjunction accepts either endpoint matching. For cross edges the endpoint in U identifies the side and fixes the matching convention for the unordered edge.",
+      "dependencies": "The proof of exactly two unordered-edge orbits uses the preservation clause at Target.lean line 7 along with lines 9–16. A loop or semi-edge describes the quotient, while the original SimpleGraph is loopless.",
+      "hypotheses": "The two edge classes are invariant since every graph automorphism preserves U. Each contains an actual edge, and the outside independence clause exhausts the possibilities.",
+      "nonvacuity": "The uniform clique witness has internal clique edges and cross edges, and label permutations realize reversal of an internal edge. The scope accepts any nonreversible example with the same full-group orbit pattern as well.",
+      "quantifiers": "There exists an internal edge and there exists a cross edge. For each ordered choice of endpoints for two edges of a given class, an element of the full graph automorphism group maps the first edge to the second as an unordered edge.",
+      "scope_and_credit": "The quotient conventions, both subtype names and the two edge orbits are from arXiv:2612.18646v1 §2, Lemma 7 and Figure 1, printed pages 3–4. The two orbit transitivity clauses match the pinned Trureturing fields through line 49. https://arxiv.org/html/2612.18646v1#S2 https://arxiv.org/html/2612.18646v1#S2.F1 https://github.com/the-omega-institute/trureturing/blob/9f3df207efc51ac37b4149a730a230a0d67cb5d9/D5/S3/Combinatorics/Graph/VertexConnectivity/ShapeL.lean#L39-L49",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a connected noncomplete graph, choose a vertex with a non-neighbour. Deleting all neighbours of that vertex leaves that vertex and at least one non-neighbour in distinct components. Deleting all but one vertex takes strictly more vertices than this cut. For a complete graph any induced graph remains preconnected, so the residual-size condition gives the usual value, including zero for a singleton.",
+      "clause": "vertex-connectivity-convention",
+      "conclusion": "The infimum agrees with the paper's point-connectivity on the graph class and gives n−1 on complete graphs of positive order.",
+      "definitions": "The separator condition checks whether at most one vertex remains or whether the graph induced by the remaining vertices is not preconnected. A natural-number infimum of the nonempty set of admissible sizes is its least size.",
+      "dependencies": "Uses the graph induced on the complement of a finite set, finite cardinalities, graph preconnectedness and the infimum on the natural numbers. The point deletion counts are invariant under relabelling.",
+      "hypotheses": "The manuscript's disconnecting-set definition applies to connected noncomplete graphs. The graph class supplies connectedness, and two nonempty vertex orbits exclude complete graphs.",
+      "nonvacuity": "Deleting the whole finite vertex set always meets the residual-size condition. For an eligible graph the empty set cannot separate and a true disconnecting cut exists, giving 1 ≤ κ(G) ≤ d.",
+      "quantifiers": "For each finite simple graph G the natural-valued infimum ranges over cardinalities k for which there exists a finite cut set C of cardinality k satisfying BasicPotocnikSeparates.",
+      "scope_and_credit": "The convention for connected noncomplete graphs and for positive-order complete graphs is from arXiv:2612.18646v1 §1, printed page 1, fixed text lines 38–43. The Lean helper expresses it using finite cut sets. https://arxiv.org/html/2612.18646v1#S1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes zero syntactically, but eligible connected graphs have positive connectivity. The empty graph and too-small orders cannot pass the graph filter. The endpoint n=d(d+1) accommodates the uniform witness.",
+      "clause": "bounded-search",
+      "conclusion": "Membership in S_d is precisely existence of an eligible labelled graph of at most d(d+1) vertices attaining the given q in the stated range. Enumerating the finite matrices or unordered adjacency choices, vertex subsets, automorphisms and cuts decides membership.",
+      "definitions": "Finset.range (d + 1) includes d, and the bound on n is inclusive because the Fin parameter is d(d+1)+1. Adjacency excludes the diagonal and takes the disjunction of the two Boolean entries. Each labelled simple graph is represented by its symmetric adjacency matrix.",
+      "dependencies": "The enumeration uses BasicPotocnikMatrixGraph, BasicPotocnikRegularShapeL and BasicPotocnikVertexConnectivity. The noncomputable declaration denotes the finite set, and explicit enumeration over these finite representations supplies a terminating algorithm.",
+      "hypotheses": "A retained value has a matrix graph satisfying the same connected d-regular shape L definition as in the universal domain, and its point connectivity equals the tested q.",
+      "nonvacuity": "For each d ≥ 3 the clique-and-independent-part construction has exactly the endpoint order d(d+1) and realizes q=d, which is in the filter range.",
+      "quantifiers": "At a fixed d the filter ranges over natural q from zero through d. Witnesses quantify over n from zero through d(d+1), a Boolean matrix on Fin n, and a finite subset U of Fin n.",
+      "scope_and_credit": "The finite order cutoff and the bounded search are the candidate team's answer criterion. The motivating question asks for a value in arXiv:2612.18646v1 §6 paragraph 2, second question. The order estimate is checked at FrozenTarget.md, lines 28–64, and independent-math-review.json, conclusion.proof_audit. https://arxiv.org/html/2612.18646v1#S6.p2.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When q=d the uniform clique witness supplies q at d(d+1). In the low-connectivity construction each atom copy has at least two vertices and there are k≥2 copies, so a set of size at most q cannot reduce the graph to at most one vertex.",
+      "clause": "all-orders-coverage",
+      "conclusion": "An arbitrary feasible q reappears within the search. For q<d an atom and its boundary yield a graph with k copies of the atom over a common boundary of size q, with order qd/r+q ≤ q(d+1). Conversely a search witness is an eligible graph in the full class, so every searched value is globally feasible.",
+      "definitions": "S_d membership asks for a bounded graph with the same connectivity value, possibly a different graph. Relabelling extends the statement over Fin n to all finite graphs in the paper's class.",
+      "dependencies": "ArXiv v1 §4.1 Lemmas 12 and 14 and Corollary 15 give the atom facts. Section 4.2 Claims 1–3 give the internal edge orbit, equal neighbour blocks d=kt with k≥2, and the exclusion of Case II for shape L. In the candidate's construction, each nonempty proper subset of an atom has more than q exterior neighbours. For any proposed cut of size at most q leaving a boundary vertex, every remaining component therefore meets the boundary. Partition those components into two nonempty groups and choose an atom copy with the fewest deletions. Both groups meet that copy, since eliminating all t neighbours there of even one surviving boundary vertex would cost at least kt=d deletions across all copies. The exterior neighbourhoods of the two surviving parts of the chosen copy have total size at most 2q by k≥2 and the cut budget. This contradicts strict exterior expansion for both parts. The common boundary is therefore the unique cut of size at most q and the full group preserves it. https://arxiv.org/html/2612.18646v1#S4.SS1 https://arxiv.org/html/2612.18646v1#S4.SS2",
+      "hypotheses": "The arbitrary input graph is finite, simple, connected, d-regular and of shape L. Its q=κ(G) satisfies 1 ≤ q ≤ d. The atom argument in the low-connectivity case uses q<d.",
+      "nonvacuity": "The uniform clique construction exhibits a value for every d≥3. For q<d already realized by an arbitrary eligible graph, the construction gives a bounded witness with exactly q rather than just a bound on its connectivity.",
+      "quantifiers": "For the given d the conclusion is universal over all natural n, graphs on Fin n, subsets U and adjacency deciders satisfying the class predicate. There is no upper bound on n in this universal clause.",
+      "scope_and_credit": "Watkins and Mader provide the classical atom theory credited by Bašić and Potočnik in §4.1. Bašić and Potočnik prove the Case I structure. The candidate derives the finite reproduction and the universal baseline graph, reviewed in FrozenTarget.md, lines 28–64, and independent-math-review.json, conclusion.proof_audit. https://arxiv.org/html/2612.18646v1#S6.p2.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero may be screened out since the class is connected. At degree three and at all other prime degrees the published value is d, with the uniform witness providing attainment. At composite degrees the search may use the entire stated range, which includes every feasible value.",
+      "clause": "attained-minimum",
+      "conclusion": "The least element of the nonempty S_d satisfies the target. Conversely any m satisfying the target lies in S_d and bounds every bounded witness from below. Thus m=min S_d is the global minimum, and the search returns a graph attaining it.",
+      "definitions": "S_d is a finite set of witnessed connectivity values. The explicit membership of m produces an eligible graph H whose connectivity is m and whose order is at most d(d+1).",
+      "dependencies": "Uses both coverage directions and the every-degree witness in FrozenTarget.md, lines 28–64, and independent-math-review.json, conclusion.proof_audit. For context, Corollary 3 gives the prime-degree value, the archived strict composite bound is pinned at ShapeL.lean line 155, the degree-four witness at line 509 and the degree-six lower bound and witness are at ShapeLDegreeSix.lean lines 31 and 282.",
+      "hypotheses": "The full class and bounded search use identical graph hypotheses, and the class is nonempty for every allowed d. The coverage theorem provides membership in S_d for the connectivity of every graph in the class.",
+      "nonvacuity": "The uniform graph meets all hypotheses for each d≥3 and supplies d to S_d. The member m then supplies its own witness, which proves actual minimizer existence even where its connectivity is below d.",
+      "quantifiers": "For each natural d≥3 there exists a single natural m in S_d, chosen before any graph or order is quantified. For every eligible graph the conjunction asserts its connectivity is in S_d and that m is a lower bound.",
+      "scope_and_credit": "ArXiv:2612.18646v1, printed page 15, §6 paragraph 2, second question asks for the value. The candidate supplies the all-degree search and attainment proof. The site archive 2C20 is the disproof of composite-degree equality at the least prime divisor from the immediately preceding question. https://arxiv.org/html/2612.18646v1#S6.p2.1 https://lean4human.org/en/problems/L4H-20261215-054543-2C20-CompositeDegreeShapeLAttainsLeastPrimeDivisorBound https://github.com/the-omega-institute/trureturing/blob/9f3df207efc51ac37b4149a730a230a0d67cb5d9/D5/S3/Combinatorics/Graph/VertexConnectivity/ShapeL.lean#L155 https://github.com/the-omega-institute/trureturing/blob/9f3df207efc51ac37b4149a730a230a0d67cb5d9/D5/S3/Combinatorics/Graph/VertexConnectivity/ShapeL.lean#L509",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "243f9578d668fb726ba8d11d03cadec1af2faee5a6b6efd07ba6f093cb8a11b2",
+  "repository": "lean4human/L4H-20261215-081256-8F68-MinimumVertexConnectivityOfShapeLGraphs",
+  "reviewer_operation": "site-review-GpH2rymdIpChVo0v9hkSECyMug54Sd9qPuTtMRLvJ4c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source asks for the smallest possible vertex connectivity of a d-valent graph of shape L at printed page 15, §6 paragraph 2, second question. The review covers every clause of the frozen manuscript's answer criterion and its definitions. It checks all admissible degrees and all finite orders, both vertex orbits, both nonempty unordered-edge orbits, both internal-edge subtypes, the connectivity definition, both inclusive finite bounds, coverage of global values by bounded witnesses, and a common lower bound with an attaining graph. The source asks for the value. The bounded criterion is justified by reproducing each value below d via atoms and a common boundary, and by constructing a witness for d for every d≥3. Each search result is globally feasible by the shared predicate. The least result therefore solves the requested problem and has its own witness. The preceding least-prime-divisor question is the archived 2C20. All excerpts are from the pinned README and all Lean fragments are from the pinned target. The saved English and Chinese title, bibliography, reference roles, mathematical quantifiers and both sets of 26 rendered formula occurrences were independently checked. https://arxiv.org/html/2612.18646v1#S6.p2.1 https://lean4human.org/en/problems/L4H-20261215-054543-2C20-CompositeDegreeShapeLAttainsLeastPrimeDivisorBound",
+  "source_digest": "7d296949ba9888fb29e524ed80c750e3ddd67c368ba31fa2831b2711947555c5",
+  "target_id": "proposition"
+}
